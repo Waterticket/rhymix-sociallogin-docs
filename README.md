@@ -1,0 +1,54 @@
+# 라이믹스 소셜로그인 API 키 발급 안내
+
+소셜로그인을 사용하려면 각 서비스에서 API 키를 발급받아 라이믹스에 입력해야 합니다.
+
+| 서비스 | 발급받는 곳 | 라이믹스에 입력할 값 |
+| --- | --- | --- |
+| [Google](google.md) | [Google Cloud 콘솔](https://console.cloud.google.com/auth/clients) | Client ID, Client Secret |
+| [Naver](naver.md) | [네이버 개발자센터](https://developers.naver.com/) | Client ID, Client Secret |
+| [Kakao](kakao.md) | [카카오디벨로퍼스](https://developers.kakao.com/console/app) | REST API Key, Client Secret |
+| [X](x.md) | [X Developer Console](https://console.x.com/) | Client ID, Client Secret |
+| [Apple](apple.md) | [Apple Developer](https://developer.apple.com/account/) | Client ID, Team ID, File key, 키 파일 |
+| [OpenID Connect](openid-connect.md) | 연결할 인증 서버 | 발급자 URL, Client ID, Client Secret |
+
+## 공통 순서
+
+1. 라이믹스 관리자 페이지에서 **소셜 로그인 > 서비스 설정**을 엽니다.
+2. **서비스 추가**를 누르고 사용할 서비스를 선택합니다.
+3. 첫 단계에 표시된 주소를 복사합니다.
+4. 서비스의 개발자 사이트에서 앱을 만들고, 복사한 주소를 등록합니다.
+5. 라이믹스에서 **다음**을 눌러 발급받은 키를 입력하고 저장합니다.
+6. 이어지는 **연결 테스트** 화면에서 **로그인 테스트**를 눌러 정보가 넘어오는지 확인합니다. 회원으로 가입되거나 계정이 연결되지는 않습니다.
+7. **서비스 켜기**를 누르면 로그인 화면에 버튼이 표시됩니다.
+
+Google, Naver, Kakao, X, Apple은 한 번씩만 추가할 수 있고, OpenID Connect는 여러 개를 추가할 수 있습니다.
+
+## 추가한 서비스 관리하기
+
+**서비스 설정** 목록에서 바로 관리할 수 있습니다.
+
+- **스위치**: 서비스를 켜거나 끕니다. 저장 버튼을 누르지 않아도 바로 적용됩니다.
+- **테스트**: 키를 점검하고 실제로 로그인되는지 확인합니다. 꺼 둔 서비스도 테스트할 수 있습니다.
+- **수정**: 입력한 키를 바꿉니다.
+- **삭제**: 입력한 키를 모두 지웁니다. 복구할 수 없으며, 연결된 회원은 그 서비스로 로그인할 수 없게 됩니다. 잠시 멈추려면 삭제하지 말고 스위치를 끄세요.
+
+## 콜백 주소
+
+문서의 예시는 사이트 주소가 `https://rhymix.org`인 경우입니다. 실제로 등록할 때는 본인의 사이트 주소로 바꾸세요.
+
+| 서비스 | 콜백 주소 |
+| --- | --- |
+| Google | `https://rhymix.org/sociallogin/callback/google` |
+| Naver | `https://rhymix.org/sociallogin/callback/naver` |
+| Kakao | `https://rhymix.org/sociallogin/callback/kakao` |
+| X | `https://rhymix.org/sociallogin/callback/twitter` |
+| Apple | `https://rhymix.org/sociallogin/callback/apple` |
+| OpenID Connect | `https://rhymix.org/sociallogin/callback/oidc_임의의문자열` (추가 화면에 표시된 주소를 복사) |
+
+X의 콜백 주소는 `x`가 아니라 `twitter`로 끝납니다.
+
+## 주의할 점
+
+- 콜백 주소는 `https://`, `www` 유무, 마지막 `/`까지 라이믹스에 표시된 주소와 똑같아야 합니다. 직접 입력하지 말고 복사해서 붙여넣으세요.
+- Client Secret과 키 파일은 비밀번호와 같습니다. 게시판이나 공개 저장소에 올리지 마세요.
+- 문서의 스크린샷에 나온 키는 예시용 값입니다.

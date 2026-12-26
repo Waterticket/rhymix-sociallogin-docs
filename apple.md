@@ -1,0 +1,64 @@
+# Apple 로그인
+
+- 발급받는 곳: [Apple Developer > Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list)
+- 필요한 값: **Services ID**, **Team ID**, **Key ID**, **키 파일(.p8)**
+
+Apple Developer Program에 가입한 계정이 필요합니다. 가입은 유료이며, 가입하지 않은 계정으로는 발급 화면을 열 수 없습니다.
+
+먼저 라이믹스 관리자 페이지의 **소셜 로그인 > 서비스 설정**에서 **서비스 추가**를 누르고 **Apple**을 선택하세요. 첫 단계인 **앱 등록**에 표시되는 주소를 아래 과정에서 복사해 사용합니다.
+
+## 1. App ID 만들기
+
+이미 Sign in with Apple을 켠 App ID가 있다면 2단계로 넘어갑니다.
+
+1. **Identifiers** 메뉴에서 **+** 버튼을 누릅니다.
+2. **App IDs**를 선택하고, 유형은 **App**으로 둔 채 계속합니다.
+3. **Description**에 이름을 입력하고, **Bundle ID**는 **Explicit**을 선택해 `org.rhymix.app`처럼 입력합니다.
+4. **Capabilities**에서 **Sign in with Apple**을 체크하고 **Register**를 누릅니다.
+
+## 2. Services ID 만들기
+
+1. **Identifiers** 메뉴에서 다시 **+** 버튼을 누르고 **Services IDs**를 선택합니다.
+2. **Description**에 사이트 이름을, **Identifier**에 `org.rhymix.login`처럼 App ID와 다른 값을 입력하고 등록합니다. 이 Identifier가 라이믹스의 **Client ID**입니다.
+3. 목록에서 방금 만든 Services ID를 열고 **Sign in with Apple**을 체크한 뒤 **Configure**를 누릅니다.
+4. 다음과 같이 입력합니다.
+
+   | 항목 | 입력할 값 |
+   | --- | --- |
+   | Primary App ID | 1단계에서 만든 App ID |
+   | Domains and Subdomains | `rhymix.org` (`https://` 없이) |
+   | Return URLs | `https://rhymix.org/sociallogin/callback/apple` |
+
+5. **Done**, **Continue**, **Save**를 차례로 눌러 저장합니다. **Save**까지 눌러야 적용됩니다.
+
+## 3. 키 파일 만들기
+
+1. **Keys** 메뉴에서 **+** 버튼을 누릅니다.
+2. **Key Name**을 입력하고 **Sign in with Apple**을 체크합니다.
+3. 옆의 **Configure**를 눌러 1단계의 App ID를 선택하고 저장합니다.
+4. 등록을 마치고 **Download**를 눌러 `.p8` 파일을 받습니다.
+5. 키 이름 아래에 표시된 **Key ID**를 복사합니다.
+
+`.p8` 파일은 한 번만 내려받을 수 있습니다. 안전한 곳에 보관하세요.
+
+## 4. Team ID 확인하기
+
+[Apple Developer 계정](https://developer.apple.com/account/) 화면의 멤버십 정보에서 10자리 **Team ID**를 복사합니다.
+
+## 5. 라이믹스에 입력하기
+
+**소셜 로그인 > 서비스 설정**의 Apple 추가 화면에서 **다음**을 눌러 단계별로 입력합니다.
+
+| 단계 | Apple | 라이믹스 |
+| --- | --- | --- |
+| API 키 입력 | Services ID의 Identifier | Client ID (Services ID) |
+| API 키 입력 | Team ID | Team ID |
+| 키 파일 등록 | Key ID | File key (Key ID) |
+| 키 파일 등록 | `.p8` 파일 | 키 파일 (.p8) |
+
+**저장하고 테스트하기**를 누르면 연결 테스트 화면으로 이동합니다. **로그인 테스트**로 정상 연결을 확인한 뒤 **서비스 켜기**를 누르면 로그인 화면에 버튼이 표시됩니다. 나중에 **서비스 설정** 화면의 스위치로 언제든지 켜고 끌 수 있습니다.
+
+## 로그인이 안 될 때
+
+- `invalid_client` 오류: Client ID에 App ID가 아니라 **Services ID**를 입력했는지 확인합니다. Team ID, Key ID, 키 파일이 서로 맞는지도 확인합니다.
+- `invalid_redirect_uri` 오류: **Return URLs**가 라이믹스의 **앱 등록** 단계에 표시된 주소와 똑같은지 확인합니다.
