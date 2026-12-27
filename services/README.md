@@ -10,7 +10,7 @@
 | [Naver](naver.md) | [네이버 개발자센터](https://developers.naver.com/) | Client ID, Client Secret |
 | [Kakao](kakao.md) | [카카오디벨로퍼스](https://developers.kakao.com/console/app) | REST API Key, Client Secret |
 | [X](x.md) | [X Developer Console](https://console.x.com/) | Client ID, Client Secret |
-| [Apple](apple.md) | [Apple Developer](https://developer.apple.com/account/) | Client ID, Team ID, File key, 키 파일 |
+| [Apple](apple.md) | [Apple Developer](https://developer.apple.com/account/) | Client ID, App ID, Team ID, File key, 키 파일 |
 | [OpenID Connect](openid-connect.md) | 연결할 인증 서버 | 발급자 URL, Client ID, Client Secret |
 
 ## 공통 순서
@@ -67,6 +67,8 @@ Google, Naver, Kakao, X, Apple은 한 번씩만 추가할 수 있고, OpenID Con
 | OpenID Connect | `https://rhymix.org/sociallogin/callback/oidc_임의의문자열` (추가 화면에 표시된 주소를 복사) |
 
 X의 콜백 주소는 `x`가 아니라 `twitter`로 끝납니다.
+
+Apple은 콜백 주소 외에 [계정 변경 알림](apple-notification.md) 주소 `https://rhymix.org/sociallogin/notification/apple`도 등록합니다.
 
 ## 주의할 점
 
