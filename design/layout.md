@@ -1,5 +1,7 @@
 # 레이아웃에 소셜 로그인 넣기
 
+> **새로 만드는 스킨과 레이아웃에는 반드시 Blade 템플릿(`.blade.php`)을 사용하세요.** XE 템플릿(`.html`)은 deprecated된 방식이며, 이 문서의 XE 예제는 기존 `.html` 파일을 수정할 때만 참고하세요.
+
 레이아웃 제작자를 위한 안내입니다. 두 가지 방법 중 하나를 선택하세요.
 
 | 방법 | 추천하는 경우 |
@@ -25,12 +27,12 @@
 @endif
 ```
 
-**XE 템플릿 (`.html`)**
+**Deprecated: XE 템플릿 (`.html`)**
 
 ```html
-<block cond="!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin')">
+<!--@if(!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin'))-->
     {\Rhymix\Modules\Sociallogin\Api\SocialLogin::getButtons()|noescape}
-</block>
+<!--@endif-->
 ```
 
 - 관리자가 켠 서비스만 표시됩니다. 소셜 로그인이 꺼져 있으면 아무것도 출력되지 않습니다.
@@ -63,13 +65,19 @@
 
 `@use`는 템플릿에 있는 `SocialLogin`이라는 단어를 모두 클래스 이름으로 바꿉니다. 같은 파일에서 `SocialLogin`을 화면 문구나 CSS 클래스 이름으로 쓰지 마세요.
 
-**Deprecated: XE 템플릿 (**`.html`**)**
+**Deprecated: XE 템플릿 (`.html`)**
 
 ```html
-<div class="my-social" cond="!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled()">
-    <a cond="\Rhymix\Modules\Sociallogin\Api\SocialLogin::isServiceEnabled('kakao')" href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('kakao')}" class="my-social-kakao" rel="nofollow">카카오 로그인</a>
-    <a cond="\Rhymix\Modules\Sociallogin\Api\SocialLogin::isServiceEnabled('naver')" href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('naver')}" class="my-social-naver" rel="nofollow">네이버 로그인</a>
-</div>
+<!--@if(!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled())-->
+    <div class="my-social">
+        <!--@if(\Rhymix\Modules\Sociallogin\Api\SocialLogin::isServiceEnabled('kakao'))-->
+            <a href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('kakao')}" class="my-social-kakao" rel="nofollow">카카오 로그인</a>
+        <!--@endif-->
+        <!--@if(\Rhymix\Modules\Sociallogin\Api\SocialLogin::isServiceEnabled('naver'))-->
+            <a href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('naver')}" class="my-social-naver" rel="nofollow">네이버 로그인</a>
+        <!--@endif-->
+    </div>
+<!--@endif-->
 ```
 
 ### 켜진 서비스를 모두 표시하기
@@ -98,13 +106,19 @@
 **Deprecated: XE 템플릿 (`.html`)**
 
 ```html
-<div class="my-social" cond="!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled()">
-    {@ $sns_list = \Rhymix\Modules\Sociallogin\Api\SocialLogin::getServices()}
-    <a loop="$sns_list => $sns" href="{$sns->login_url}" class="my-social-{$sns->service}" rel="nofollow">
-        <img cond="$sns->icon_url" src="{$sns->icon_url|escape}" alt="" referrerpolicy="no-referrer" />
-        <span>{$sns->title|escape} 로그인</span>
-    </a>
-</div>
+<!--@if(!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled())-->
+    <div class="my-social">
+        {@ $sns_list = \Rhymix\Modules\Sociallogin\Api\SocialLogin::getServices()}
+        <!--@foreach($sns_list as $sns)-->
+            <a href="{$sns->login_url}" class="my-social-{$sns->service}" rel="nofollow">
+                <!--@if($sns->icon_url)-->
+                    <img src="{$sns->icon_url|escape}" alt="" referrerpolicy="no-referrer" />
+                <!--@endif-->
+                <span>{$sns->title|escape} 로그인</span>
+            </a>
+        <!--@endforeach-->
+    </div>
+<!--@endif-->
 ```
 
 `title`은 관리자가 입력한 이름일 수 있습니다. XE 템플릿에서는 `|escape`를 빠뜨리지 마세요.
