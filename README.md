@@ -1,81 +1,53 @@
-# 라이믹스 소셜로그인 API 키 발급 안내
+# 라이믹스 소셜 로그인 매뉴얼
 
-소셜로그인을 사용하려면 각 서비스에서 API 키를 발급받아 라이믹스에 입력해야 합니다.
+![라이믹스 소셜 로그인 모듈](images/banner.png)
 
-| 서비스 | 발급받는 곳 | 라이믹스에 입력할 값 |
-| --- | --- | --- |
-| [Google](services/google.md) | [Google Cloud 콘솔](https://console.cloud.google.com/auth/clients) | Client ID, Client Secret |
-| [Naver](services/naver.md) | [네이버 개발자센터](https://developers.naver.com/) | Client ID, Client Secret |
-| [Kakao](services/kakao.md) | [카카오디벨로퍼스](https://developers.kakao.com/console/app) | REST API Key, Client Secret |
-| [X](services/x.md) | [X Developer Console](https://console.x.com/) | Client ID, Client Secret |
-| [Apple](services/apple.md) | [Apple Developer](https://developer.apple.com/account/) | Client ID, Team ID, File key, 키 파일 |
-| [OpenID Connect](services/openid-connect.md) | 연결할 인증 서버 | 발급자 URL, Client ID, Client Secret |
+라이믹스 소셜 로그인 모듈은 방문자가 Google, Naver, Kakao, X, Apple 계정이나 OpenID Connect 인증 서버로 사이트에 가입하고 로그인할 수 있게 합니다. 이 매뉴얼은 서비스 연결부터 모듈 설정, 레이아웃 제작까지 다룹니다.
 
-## 공통 순서
+## 문서 안내
 
-1. 라이믹스 관리자 페이지에서 **소셜 로그인 > 로그인 서비스 관리**를 엽니다.
-2. **서비스 추가**를 누르고 사용할 서비스를 선택합니다.
-3. 첫 단계에 표시된 주소를 복사합니다.
-4. 서비스의 개발자 사이트에서 앱을 만들고, 복사한 주소를 등록합니다.
-5. 라이믹스에서 **다음**을 눌러 발급받은 키를 입력하고 저장합니다.
-6. 이어지는 **연결 테스트** 화면에서 **로그인 테스트**를 눌러 정보가 넘어오는지 확인합니다. 회원으로 가입되거나 계정이 연결되지는 않습니다.
-7. **서비스 켜기**를 누릅니다.
-8. 로그아웃한 상태에서 로그인 화면에 버튼이 표시되는지 확인합니다. 버튼이 없다면 **소셜 로그인 > 모듈 설정**의 **소셜 로그인 사용**이 켜져 있는지 확인하세요.
-
-Google, Naver, Kakao, X, Apple은 한 번씩만 추가할 수 있고, OpenID Connect는 여러 개를 추가할 수 있습니다.
-
-## 추가한 서비스 관리하기
-
-**로그인 서비스 관리** 목록에서 바로 관리할 수 있습니다.
-
-- **스위치**: 서비스를 켜거나 끕니다. 바꾼 뒤 **저장**을 눌러야 적용됩니다.
-- **테스트**: 키를 점검하고 실제로 로그인되는지 확인합니다. 꺼 둔 서비스도 테스트할 수 있습니다.
-- **수정**: 입력한 키를 바꿉니다.
-- **삭제**: 입력한 키를 모두 지웁니다. 복구할 수 없으며, 연결된 회원은 그 서비스로 로그인할 수 없게 됩니다. 잠시 멈추려면 삭제하지 말고 스위치를 끈 뒤 저장하세요.
-
-## 모듈 설정하기
-
-로그인 유지, 가입할 때의 본인 확인, 계정 연결과 탈퇴 등의 설정은 [모듈 설정 안내](settings.md)를 참고하세요.
-
-## 레이아웃에 로그인 버튼 넣기
-
-레이아웃 제작자는 [레이아웃에 소셜 로그인 넣기](design/layout.md)를 참고하세요. 기본 버튼을 넣거나, 버튼을 직접 디자인해 연결할 수 있습니다.
-
-## 받아오는 정보
-
-모듈이 회원가입에 자동으로 적용하는 정보입니다. 자세한 조건은 각 서비스 문서의 **받아오는 정보**를 참고하세요.
-
-| 서비스 | 이름·닉네임 | 이메일 | 프로필 사진 | 생일 | 성별 | 연령대 | 홈페이지 | 전화번호 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Google](services/google.md#받아오는-정보) | O | O | O | X | X | X | X | X |
-| [Naver](services/naver.md#받아오는-정보) | O | O | O | O | O | O | X | 입력란만 |
-| [Kakao](services/kakao.md#받아오는-정보) | O | O | O | O | O | O | X | 입력란만 |
-| [X](services/x.md#받아오는-정보) | O | O | O | X | X | X | O | X |
-| [Apple](services/apple.md#받아오는-정보) | O | O | X | X | X | X | X | X |
-| [OpenID Connect](services/openid-connect.md#받아오는-정보) | O | O | O | O | O | X | O | X |
-
-- **O**: 회원이 제공에 동의하면 자동으로 적용합니다. 생일, 성별, 연령대, 홈페이지는 회원 가입 설정에서 해당 항목을 사용할 때만 저장합니다.
-- **성별, 연령대**: 회원 가입 설정에 입력항목 ID가 `gender`, `age`인 항목을 직접 추가해야 저장됩니다. [추가하는 방법](settings.md#성별과-연령대-항목-추가하기)을 참고하세요.
-- **입력란만**: 추가 정보 입력 화면이 표시될 때만 입력란에 채웁니다. 문자 인증이 필요한지, 회원이 번호를 고칠 수 있는지는 [SNS에서 받은 전화번호](settings.md#sns에서-받은-전화번호)를 참고하세요.
-- **X**: 사용하지 않습니다. 개발자 사이트에서 이 정보의 제공 권한을 켜지 마세요.
-
-## 콜백 주소
-
-문서의 예시는 사이트 주소가 `https://rhymix.org`인 경우입니다. 실제로 등록할 때는 본인의 사이트 주소로 바꾸세요.
-
-| 서비스 | 콜백 주소 |
+| 하려는 일 | 문서 |
 | --- | --- |
-| Google | `https://rhymix.org/sociallogin/callback/google` |
-| Naver | `https://rhymix.org/sociallogin/callback/naver` |
-| Kakao | `https://rhymix.org/sociallogin/callback/kakao` |
-| X | `https://rhymix.org/sociallogin/callback/twitter` |
-| Apple | `https://rhymix.org/sociallogin/callback/apple` |
-| OpenID Connect | `https://rhymix.org/sociallogin/callback/oidc_임의의문자열` (추가 화면에 표시된 주소를 복사) |
+| API 키를 발급받아 서비스를 연결하고 관리하기 | [로그인 서비스 연결 안내](services/README.md) |
+| 가입할 때의 본인 확인, 계정 연결과 탈퇴, 스킨, 기록 보관 등을 설정하기 | [모듈 설정 안내](settings.md) |
+| 레이아웃에 로그인 버튼을 넣거나 직접 디자인하기 | [레이아웃에 소셜 로그인 넣기](design/layout.md) |
 
-X의 콜백 주소는 `x`가 아니라 `twitter`로 끝납니다.
+## 빠른 시작
 
-## 주의할 점
+모듈을 설치한 뒤 다음 순서로 진행하세요.
 
-- 콜백 주소는 `https://`, `www` 유무, 마지막 `/`까지 라이믹스에 표시된 주소와 똑같아야 합니다. 직접 입력하지 말고 복사해서 붙여넣으세요.
-- Client Secret과 키 파일은 비밀번호와 같습니다. 게시판이나 공개 저장소에 올리지 마세요.
-- 문서의 스크린샷에 나온 키는 예시용 값입니다.
+1. **서비스 연결**: 라이믹스 관리자 페이지의 **소셜 로그인 > 로그인 서비스 관리**에서 **서비스 추가**를 누르고, 아래 [서비스별 안내](#서비스별-안내)에 따라 키를 발급받아 입력합니다.
+2. **테스트하고 켜기**: **로그인 테스트**로 정보가 넘어오는지 확인한 뒤 **서비스 켜기**를 누릅니다.
+3. **모듈 설정**: **소셜 로그인 > 모듈 설정**에서 [처음 설치했을 때의 권장 설정](settings.md#처음-설치했다면)을 확인합니다.
+4. **버튼 확인**: 로그아웃한 상태에서 로그인 화면에 버튼이 표시되는지 확인합니다. 레이아웃의 로그인 폼에도 표시하려면 [버튼을 추가](design/layout.md)합니다.
+
+## 서비스별 안내
+
+서비스에 따라 키 발급 외에 필요한 준비가 있으니 먼저 확인하세요.
+
+| 서비스 | 미리 알아 둘 점 |
+| --- | --- |
+| [Google](services/google.md) | 앱을 게시해야 모든 방문자가 로그인할 수 있습니다. |
+| [Naver](services/naver.md) | 검수를 통과해야 모든 방문자가 로그인할 수 있습니다. |
+| [Kakao](services/kakao.md) | 이메일을 받으려면 비즈 앱으로 전환해야 할 수 있습니다. |
+| [X](services/x.md) | X API 사용량에 따라 요금이 차감될 수 있습니다. |
+| [Apple](services/apple.md) | 유료인 Apple Developer Program에 가입해야 합니다. |
+| [OpenID Connect](services/openid-connect.md) | Keycloak, Okta 같은 인증 서버나 다른 라이믹스 사이트를 연결합니다. 여러 개를 추가할 수 있습니다. |
+
+서비스마다 받을 수 있는 회원 정보는 [받아오는 정보](services/README.md#받아오는-정보)에서, 개발자 사이트에 등록할 주소는 [콜백 주소](services/README.md#콜백-주소)에서 비교할 수 있습니다.
+
+## 문제가 생겼을 때
+
+| 증상 | 확인할 곳 |
+| --- | --- |
+| 로그인 버튼이 보이지 않음 | [로그인 버튼이 보이지 않습니다](settings.md#로그인-버튼이-보이지-않습니다) |
+| 직접 만든 레이아웃에서 버튼이 보이지 않음 | [버튼이 보이지 않을 때](design/layout.md#버튼이-보이지-않을-때) |
+| 버튼을 누르면 서비스 쪽에서 오류가 표시됨 | 위 서비스별 문서의 **로그인이 안 될 때** |
+| 이미 가입한 이메일이라며 로그인되지 않음 | [이미 가입한 이메일이라며 SNS 로그인이 되지 않습니다](settings.md#이미-가입한-이메일이라며-sns-로그인이-되지-않습니다) |
+| 전화번호 인증이 예상과 다르게 동작함 | [SNS에서 받은 전화번호](settings.md#sns에서-받은-전화번호) |
+| 성별이나 연령대가 저장되지 않음 | [성별과 연령대 항목 추가하기](settings.md#성별과-연령대-항목-추가하기) |
+
+## 문서를 읽을 때
+
+- 예시 주소는 `https://rhymix.org`를 기준으로 합니다. 실제로 등록할 때는 본인의 사이트 주소로 바꾸세요.
+- 스크린샷에 나온 키는 예시용 값입니다. 실제 Client Secret과 키 파일은 비밀번호와 같으니 공개된 곳에 올리지 마세요.
