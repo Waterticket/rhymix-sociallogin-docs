@@ -22,7 +22,7 @@
 **Blade 템플릿 (`.blade.php`)**
 
 ```blade
-@if (!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin'))
+@if (!$this->user->isMember() && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin'))
     {!! \Rhymix\Modules\Sociallogin\Api\SocialLogin::getButtons() !!}
 @endif
 ```
@@ -30,7 +30,7 @@
 **Deprecated: XE 템플릿 (`.html`)**
 
 ```html
-<!--@if(!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin'))-->
+<!--@if(!$this->user->isMember() && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin'))-->
     {\Rhymix\Modules\Sociallogin\Api\SocialLogin::getButtons()|noescape}
 <!--@endif-->
 ```
@@ -51,7 +51,7 @@
 ```blade
 @use('Rhymix\Modules\Sociallogin\Api\SocialLogin', 'SocialLogin')
 
-@if (!$is_logged && class_exists(SocialLogin::class) && SocialLogin::isEnabled())
+@if (!$this->user->isMember() && class_exists(SocialLogin::class) && SocialLogin::isEnabled())
     <div class="my-social">
         @if (SocialLogin::isServiceEnabled('kakao'))
             <a href="{{ SocialLogin::getLoginUrl('kakao') }}" class="my-social-kakao" rel="nofollow">카카오 로그인</a>
@@ -68,7 +68,7 @@
 **Deprecated: XE 템플릿 (`.html`)**
 
 ```html
-<!--@if(!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled())-->
+<!--@if(!$this->user->isMember() && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled())-->
     <div class="my-social">
         <!--@if(\Rhymix\Modules\Sociallogin\Api\SocialLogin::isServiceEnabled('kakao'))-->
             <a href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('kakao')}" class="my-social-kakao" rel="nofollow">카카오 로그인</a>
@@ -89,7 +89,7 @@
 ```blade
 @use('Rhymix\Modules\Sociallogin\Api\SocialLogin', 'SocialLogin')
 
-@if (!$is_logged && class_exists(SocialLogin::class) && SocialLogin::isEnabled())
+@if (!$this->user->isMember() && class_exists(SocialLogin::class) && SocialLogin::isEnabled())
     <div class="my-social">
         @foreach (SocialLogin::getServices() as $sns)
             <a href="{{ $sns->login_url }}" class="my-social-{{ $sns->service }}" rel="nofollow">
@@ -106,7 +106,7 @@
 **Deprecated: XE 템플릿 (`.html`)**
 
 ```html
-<!--@if(!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled())-->
+<!--@if(!$this->user->isMember() && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled())-->
     <div class="my-social">
         {@ $sns_list = \Rhymix\Modules\Sociallogin\Api\SocialLogin::getServices()}
         <!--@foreach($sns_list as $sns)-->
@@ -135,7 +135,7 @@
 | `SocialLogin::getServices()` | 버튼을 표시할 서비스 목록. 없으면 빈 배열 |
 | `SocialLogin::getButtons()` | 기본 버튼의 HTML. 표시할 수 없으면 빈 문자열 |
 
-`isServiceEnabled()`는 소셜 로그인 전체의 사용 여부도 함께 확인합니다. 방문자가 로그인했는지는 확인하지 않으므로 `$is_logged`로 따로 확인하세요.
+`isServiceEnabled()`는 소셜 로그인 전체의 사용 여부도 함께 확인합니다. 방문자가 로그인했는지는 확인하지 않으므로 `$this->user->isMember()`로 따로 확인하세요.
 
 `getServices()`의 각 항목에는 다음 값이 있습니다.
 
