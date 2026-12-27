@@ -71,10 +71,10 @@
 <!--@if(!$this->user->isMember() && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled())-->
     <div class="my-social">
         <!--@if(\Rhymix\Modules\Sociallogin\Api\SocialLogin::isServiceEnabled('kakao'))-->
-            <a href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('kakao')}" class="my-social-kakao" rel="nofollow">카카오 로그인</a>
+            <a href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('kakao')|escape}" class="my-social-kakao" rel="nofollow">카카오 로그인</a>
         <!--@endif-->
         <!--@if(\Rhymix\Modules\Sociallogin\Api\SocialLogin::isServiceEnabled('naver'))-->
-            <a href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('naver')}" class="my-social-naver" rel="nofollow">네이버 로그인</a>
+            <a href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('naver')|escape}" class="my-social-naver" rel="nofollow">네이버 로그인</a>
         <!--@endif-->
     </div>
 <!--@endif-->
@@ -110,7 +110,7 @@
     <div class="my-social">
         {@ $sns_list = \Rhymix\Modules\Sociallogin\Api\SocialLogin::getServices()}
         <!--@foreach($sns_list as $sns)-->
-            <a href="{$sns->login_url}" class="my-social-{$sns->service}" rel="nofollow">
+            <a href="{$sns->login_url|escape}" class="my-social-{$sns->service}" rel="nofollow">
                 <!--@if($sns->icon_url)-->
                     <img src="{$sns->icon_url|escape}" alt="" referrerpolicy="no-referrer" />
                 <!--@endif-->
@@ -121,7 +121,7 @@
 <!--@endif-->
 ```
 
-`title`은 관리자가 입력한 이름일 수 있습니다. XE 템플릿에서는 `|escape`를 빠뜨리지 마세요.
+`title`은 관리자가 입력한 이름일 수 있고, `login_url`은 이스케이프하지 않은 주소입니다. XE 템플릿에서는 `|escape`를 빠뜨리지 마세요. Blade의 `{{ }}`는 자동으로 이스케이프합니다.
 
 ### 메소드
 
@@ -145,6 +145,29 @@
 | `title` | 화면에 표시할 이름 |
 | `login_url` | 로그인을 시작하는 주소 |
 | `icon_url` | OpenID Connect의 아이콘 주소. 다른 서비스는 빈 문자열이므로 아이콘을 직접 준비 |
+
+예를 들어 Google과 OpenID Connect 서비스 하나를 켜고 `board` 게시판에서 호출하면 `SocialLogin::getServices()`는 다음과 같은 값을 반환합니다.
+
+```php
+[
+    (object)[
+        'service' => 'google',
+        'title' => 'Google',
+        'login_url' => 'https://example.com/board/dispSocialloginConnectSns?service=google&type=login&redirect=mid%3Dboard',
+        'icon_url' => '',
+    ],
+    (object)[
+        'service' => 'oidc_0123456789ab',
+        'title' => '사내 계정',
+        'login_url' => 'https://example.com/board/dispSocialloginConnectSns?service=oidc_0123456789ab&type=login&redirect=mid%3Dboard',
+        'icon_url' => '/files/social/oidc/0123456789abcdef0123456789abcdef.png',
+    ],
+]
+```
+
+각 항목은 배열이 아니라 객체이므로 `$sns->title`처럼 사용합니다. `login_url`과 `getLoginUrl()`의 값은 이스케이프하지 않은 주소이므로 PHP의 리다이렉트나 JSON 응답에도 그대로 쓸 수 있습니다. 주소의 형태는 사이트 설정에 따라 다를 수 있습니다.
+
+주소에는 호출한 시점의 메뉴(`mid`)와 쿼리 문자열(`redirect`)이 들어갑니다. AJAX나 API 요청에서 호출하면 방문자가 보던 화면이 아니라 그 요청의 값이 들어가므로 주의하세요.
 
 ### 서비스 이름
 
