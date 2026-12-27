@@ -1,0 +1,159 @@
+# 레이아웃에 소셜 로그인 넣기
+
+레이아웃 제작자를 위한 안내입니다. 두 가지 방법 중 하나를 선택하세요.
+
+| 방법 | 추천하는 경우 |
+| --- | --- |
+| [기본 버튼 넣기](#방법-1-기본-버튼-넣기) | 코드 한 줄로 빠르게 연동하고 싶을 때 |
+| [직접 디자인하기](#방법-2-직접-디자인하기) | 레이아웃에 어울리는 버튼을 직접 만들고 싶을 때 |
+
+어떤 방법이든 로그인하지 않은 방문자에게만 버튼을 표시하세요. 이미 로그인한 회원이 누르면 오류가 표시됩니다.
+
+예제의 `class_exists()`는 소셜 로그인 모듈이 없는 사이트에서 오류가 나지 않게 하므로 지우지 마세요.
+
+## 방법 1. 기본 버튼 넣기
+
+로그인 폼에서 버튼을 표시할 위치에 넣습니다.
+
+**Blade 템플릿 (`.blade.php`)**
+
+```blade
+@if (!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Models\User'))
+    {!! \Rhymix\Modules\Sociallogin\Models\User::getSocialloginButtons() !!}
+@endif
+```
+
+**XE 템플릿 (`.html`)**
+
+```html
+<block cond="!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Models\User')">
+    {\Rhymix\Modules\Sociallogin\Models\User::getSocialloginButtons()|noescape}
+</block>
+```
+
+- 관리자가 켠 서비스만 표시됩니다. 소셜 로그인이 꺼져 있으면 아무것도 출력되지 않습니다.
+- 버튼 모양은 소셜 로그인 모듈에서 선택한 스킨을 따릅니다.
+- 회원가입 화면에는 `getSocialloginButtons('signup')`을 사용하세요. 스킨에 따라 버튼 문구가 가입용으로 바뀝니다.
+
+## 방법 2. 직접 디자인하기
+
+`SocialLogin` 클래스로 사용 여부를 확인하고, 로그인 주소를 받아 링크를 만듭니다. 링크를 클릭하면 해당 서비스의 로그인 화면으로 이동합니다.
+
+> `SocialLogin` 클래스가 없는 이전 버전의 모듈에서는 `class_exists()` 조건 때문에 버튼이 표시되지 않습니다. 모듈을 최신 버전으로 업데이트하세요.
+
+### 원하는 서비스만 배치하기
+
+**Blade 템플릿 (`.blade.php`)**
+
+```blade
+@use('Rhymix\Modules\Sociallogin\Api\SocialLogin', 'SocialLogin')
+
+@if (!$is_logged && class_exists(SocialLogin::class) && SocialLogin::isEnabled())
+    <div class="my-social">
+        @if (SocialLogin::isServiceEnabled('kakao'))
+            <a href="{{ SocialLogin::getLoginUrl('kakao') }}" class="my-social-kakao" rel="nofollow">카카오 로그인</a>
+        @endif
+        @if (SocialLogin::isServiceEnabled('naver'))
+            <a href="{{ SocialLogin::getLoginUrl('naver') }}" class="my-social-naver" rel="nofollow">네이버 로그인</a>
+        @endif
+    </div>
+@endif
+```
+
+`@use`는 템플릿에 있는 `SocialLogin`이라는 단어를 모두 클래스 이름으로 바꿉니다. 같은 파일에서 `SocialLogin`을 화면 문구나 CSS 클래스 이름으로 쓰지 마세요.
+
+**Deprecated: XE 템플릿 (**`.html`**)**
+
+```html
+<div class="my-social" cond="!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled()">
+    <a cond="\Rhymix\Modules\Sociallogin\Api\SocialLogin::isServiceEnabled('kakao')" href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('kakao')}" class="my-social-kakao" rel="nofollow">카카오 로그인</a>
+    <a cond="\Rhymix\Modules\Sociallogin\Api\SocialLogin::isServiceEnabled('naver')" href="{\Rhymix\Modules\Sociallogin\Api\SocialLogin::getLoginUrl('naver')}" class="my-social-naver" rel="nofollow">네이버 로그인</a>
+</div>
+```
+
+### 켜진 서비스를 모두 표시하기
+
+관리자가 나중에 켠 서비스와 OpenID Connect도 자동으로 표시됩니다.
+
+**Blade 템플릿 (`.blade.php`)**
+
+```blade
+@use('Rhymix\Modules\Sociallogin\Api\SocialLogin', 'SocialLogin')
+
+@if (!$is_logged && class_exists(SocialLogin::class) && SocialLogin::isEnabled())
+    <div class="my-social">
+        @foreach (SocialLogin::getServices() as $sns)
+            <a href="{{ $sns->login_url }}" class="my-social-{{ $sns->service }}" rel="nofollow">
+                @if ($sns->icon_url)
+                    <img src="{{ $sns->icon_url }}" alt="" referrerpolicy="no-referrer">
+                @endif
+                <span>{{ $sns->title }} 로그인</span>
+            </a>
+        @endforeach
+    </div>
+@endif
+```
+
+**Deprecated: XE 템플릿 (`.html`)**
+
+```html
+<div class="my-social" cond="!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin') && \Rhymix\Modules\Sociallogin\Api\SocialLogin::isEnabled()">
+    {@ $sns_list = \Rhymix\Modules\Sociallogin\Api\SocialLogin::getServices()}
+    <a loop="$sns_list => $sns" href="{$sns->login_url}" class="my-social-{$sns->service}" rel="nofollow">
+        <img cond="$sns->icon_url" src="{$sns->icon_url|escape}" alt="" referrerpolicy="no-referrer" />
+        <span>{$sns->title|escape} 로그인</span>
+    </a>
+</div>
+```
+
+`title`은 관리자가 입력한 이름일 수 있습니다. XE 템플릿에서는 `|escape`를 빠뜨리지 마세요.
+
+### 메소드
+
+아래 메소드의 이름과 반환값의 의미는 모듈을 업데이트해도 유지됩니다.
+
+| 메소드 | 반환값 |
+| --- | --- |
+| `SocialLogin::isEnabled()` | 소셜 로그인을 화면에 표시해도 되면 `true` |
+| `SocialLogin::isServiceEnabled('kakao')` | 해당 서비스의 버튼을 표시해도 되면 `true`. 지원하지 않는 이름이면 `false` |
+| `SocialLogin::getLoginUrl('kakao')` | 로그인을 시작하는 주소. 사용할 수 없는 서비스면 빈 문자열 |
+| `SocialLogin::getServices()` | 버튼을 표시할 서비스 목록. 없으면 빈 배열 |
+
+`isServiceEnabled()`는 소셜 로그인 전체의 사용 여부도 함께 확인합니다. 방문자가 로그인했는지는 확인하지 않으므로 `$is_logged`로 따로 확인하세요.
+
+`getServices()`의 각 항목에는 다음 값이 있습니다.
+
+| 이름 | 내용 |
+| --- | --- |
+| `service` | 서비스 이름. CSS 클래스에 사용할 수 있음 |
+| `title` | 화면에 표시할 이름 |
+| `login_url` | 로그인을 시작하는 주소 |
+| `icon_url` | OpenID Connect의 아이콘 주소. 다른 서비스는 빈 문자열이므로 아이콘을 직접 준비 |
+
+### 서비스 이름
+
+| 서비스 | 이름 |
+| --- | --- |
+| Google | `google` |
+| Naver | `naver` |
+| Kakao | `kakao` |
+| X | `twitter` |
+| Apple | `apple` |
+| OpenID Connect | 추가할 때마다 다르게 만들어지므로 `getServices()` 사용 |
+
+X의 이름은 `x`가 아니라 `twitter`입니다.
+
+## 주의할 점
+
+- 로그인 주소를 직접 만들거나 저장해 두지 말고, `getLoginUrl()` 또는 `login_url`의 값을 그대로 사용하세요.
+- 모듈의 설정값이나 이 문서에 없는 메소드로 사용 여부를 판단하지 마세요. 예고 없이 바뀔 수 있습니다.
+- 로그인한 후에는 회원 설정의 **로그인 후 이동할 주소(URL)** 로 이동합니다. 비어 있으면 로그인을 시작한 메뉴의 첫 화면으로 이동합니다.
+- 로고와 색상은 각 서비스의 브랜드 가이드를 따르세요.
+
+## 버튼이 보이지 않을 때
+
+- 이미 로그인한 상태가 아닌지 확인합니다.
+- 소셜 로그인 모듈 설정에서 **SNS 로그인**이 켜져 있는지 확인합니다.
+- **서비스 설정** 목록에서 서비스의 스위치가 켜져 있는지 확인합니다.
+
+버튼을 눌렀을 때 API 키가 없다는 오류가 표시되면 **서비스 설정**에서 키를 입력하세요. 관리자가 설정 누락을 알 수 있도록, 켜 둔 서비스는 키가 없어도 버튼이 표시됩니다.

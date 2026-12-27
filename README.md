@@ -4,12 +4,12 @@
 
 | 서비스 | 발급받는 곳 | 라이믹스에 입력할 값 |
 | --- | --- | --- |
-| [Google](google.md) | [Google Cloud 콘솔](https://console.cloud.google.com/auth/clients) | Client ID, Client Secret |
-| [Naver](naver.md) | [네이버 개발자센터](https://developers.naver.com/) | Client ID, Client Secret |
-| [Kakao](kakao.md) | [카카오디벨로퍼스](https://developers.kakao.com/console/app) | REST API Key, Client Secret |
-| [X](x.md) | [X Developer Console](https://console.x.com/) | Client ID, Client Secret |
-| [Apple](apple.md) | [Apple Developer](https://developer.apple.com/account/) | Client ID, Team ID, File key, 키 파일 |
-| [OpenID Connect](openid-connect.md) | 연결할 인증 서버 | 발급자 URL, Client ID, Client Secret |
+| [Google](services/google.md) | [Google Cloud 콘솔](https://console.cloud.google.com/auth/clients) | Client ID, Client Secret |
+| [Naver](services/naver.md) | [네이버 개발자센터](https://developers.naver.com/) | Client ID, Client Secret |
+| [Kakao](services/kakao.md) | [카카오디벨로퍼스](https://developers.kakao.com/console/app) | REST API Key, Client Secret |
+| [X](services/x.md) | [X Developer Console](https://console.x.com/) | Client ID, Client Secret |
+| [Apple](services/apple.md) | [Apple Developer](https://developer.apple.com/account/) | Client ID, Team ID, File key, 키 파일 |
+| [OpenID Connect](services/openid-connect.md) | 연결할 인증 서버 | 발급자 URL, Client ID, Client Secret |
 
 ## 공통 순서
 
@@ -31,6 +31,10 @@ Google, Naver, Kakao, X, Apple은 한 번씩만 추가할 수 있고, OpenID Con
 - **테스트**: 키를 점검하고 실제로 로그인되는지 확인합니다. 꺼 둔 서비스도 테스트할 수 있습니다.
 - **수정**: 입력한 키를 바꿉니다.
 - **삭제**: 입력한 키를 모두 지웁니다. 복구할 수 없으며, 연결된 회원은 그 서비스로 로그인할 수 없게 됩니다. 잠시 멈추려면 삭제하지 말고 스위치를 끄세요.
+
+## 레이아웃에 로그인 버튼 넣기
+
+레이아웃 제작자는 [레이아웃에 소셜 로그인 넣기](design/layout.md)를 참고하세요. 기본 버튼을 넣거나, 버튼을 직접 디자인해 연결할 수 있습니다.
 
 ## 콜백 주소
 
