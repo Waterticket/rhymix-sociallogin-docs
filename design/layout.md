@@ -11,6 +11,8 @@
 
 예제의 `class_exists()`는 소셜 로그인 모듈이 없는 사이트에서 오류가 나지 않게 하므로 지우지 마세요.
 
+> `SocialLogin` 클래스가 없는 이전 버전의 모듈에서는 `class_exists()` 조건 때문에 버튼이 표시되지 않습니다. 모듈을 최신 버전으로 업데이트하세요.
+
 ## 방법 1. 기본 버튼 넣기
 
 로그인 폼에서 버튼을 표시할 위치에 넣습니다.
@@ -18,28 +20,27 @@
 **Blade 템플릿 (`.blade.php`)**
 
 ```blade
-@if (!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Models\User'))
-    {!! \Rhymix\Modules\Sociallogin\Models\User::getSocialloginButtons() !!}
+@if (!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin'))
+    {!! \Rhymix\Modules\Sociallogin\Api\SocialLogin::getButtons() !!}
 @endif
 ```
 
 **XE 템플릿 (`.html`)**
 
 ```html
-<block cond="!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Models\User')">
-    {\Rhymix\Modules\Sociallogin\Models\User::getSocialloginButtons()|noescape}
+<block cond="!$is_logged && class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin')">
+    {\Rhymix\Modules\Sociallogin\Api\SocialLogin::getButtons()|noescape}
 </block>
 ```
 
 - 관리자가 켠 서비스만 표시됩니다. 소셜 로그인이 꺼져 있으면 아무것도 출력되지 않습니다.
 - 버튼 모양은 소셜 로그인 모듈에서 선택한 스킨을 따릅니다.
-- 회원가입 화면에는 `getSocialloginButtons('signup')`을 사용하세요. 스킨에 따라 버튼 문구가 가입용으로 바뀝니다.
+- 회원가입 화면에는 `getButtons('signup')`을 사용하세요. 스킨에 따라 버튼 문구가 가입용으로 바뀝니다.
+- 구 버전에서 사용한 `Models\User::getSocialloginButtons()`도 계속 동작하지만 신규 구현에서 사용을 권장하지 않습니다(deprecated). 새로 만드는 레이아웃에는 `getButtons()`를 사용하세요.
 
 ## 방법 2. 직접 디자인하기
 
 `SocialLogin` 클래스로 사용 여부를 확인하고, 로그인 주소를 받아 링크를 만듭니다. 링크를 클릭하면 해당 서비스의 로그인 화면으로 이동합니다.
-
-> `SocialLogin` 클래스가 없는 이전 버전의 모듈에서는 `class_exists()` 조건 때문에 버튼이 표시되지 않습니다. 모듈을 최신 버전으로 업데이트하세요.
 
 ### 원하는 서비스만 배치하기
 
@@ -118,6 +119,7 @@
 | `SocialLogin::isServiceEnabled('kakao')` | 해당 서비스의 버튼을 표시해도 되면 `true`. 지원하지 않는 이름이면 `false` |
 | `SocialLogin::getLoginUrl('kakao')` | 로그인을 시작하는 주소. 사용할 수 없는 서비스면 빈 문자열 |
 | `SocialLogin::getServices()` | 버튼을 표시할 서비스 목록. 없으면 빈 배열 |
+| `SocialLogin::getButtons()` | 기본 버튼의 HTML. 표시할 수 없으면 빈 문자열 |
 
 `isServiceEnabled()`는 소셜 로그인 전체의 사용 여부도 함께 확인합니다. 방문자가 로그인했는지는 확인하지 않으므로 `$is_logged`로 따로 확인하세요.
 
