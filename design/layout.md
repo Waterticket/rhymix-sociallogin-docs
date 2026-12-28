@@ -123,6 +123,18 @@
 
 `title`은 관리자가 입력한 이름일 수 있고, `login_url`은 이스케이프하지 않은 주소입니다. XE 템플릿에서는 `|escape`를 빠뜨리지 마세요. Blade의 `{{ }}`는 자동으로 이스케이프합니다.
 
+### 최근 로그인한 서비스 표시하기
+
+`getButtons()`로 출력한 기본 버튼에는 자동으로 표시됩니다. 버튼을 직접 만들었다면 `getLastLoginService()`의 값과 비교하세요. 위 예제의 `@foreach` 안에서 다음과 같이 사용합니다.
+
+```blade
+@if ($sns->service === SocialLogin::getLastLoginService())
+    <span class="my-social-last">최근 로그인</span>
+@endif
+```
+
+방문자가 바꿀 수 있는 쿠키 값이므로 화면 표시에만 사용하세요.
+
 ### 메소드
 
 아래 메소드의 이름과 반환값의 의미는 모듈을 업데이트해도 유지됩니다.
@@ -133,6 +145,7 @@
 | `SocialLogin::isServiceEnabled('kakao')` | 해당 서비스의 버튼을 표시해도 되면 `true`. 지원하지 않는 이름이면 `false` |
 | `SocialLogin::getLoginUrl('kakao')` | 로그인을 시작하는 주소. 사용할 수 없는 서비스면 빈 문자열 |
 | `SocialLogin::getServices()` | 버튼을 표시할 서비스 목록. 없으면 빈 배열 |
+| `SocialLogin::getLastLoginService()` | 이 브라우저에서 마지막으로 로그인한 서비스 이름. 기록이 없거나, 관리자가 **최근 로그인 기록**을 껐거나, 비밀번호로 로그인했으면 빈 문자열 |
 | `SocialLogin::getButtons()` | 기본 버튼의 HTML. 표시할 수 없으면 빈 문자열 |
 
 `isServiceEnabled()`는 소셜 로그인 전체의 사용 여부도 함께 확인합니다. 방문자가 로그인했는지는 확인하지 않으므로 `$this->user->isMember()`로 따로 확인하세요.
