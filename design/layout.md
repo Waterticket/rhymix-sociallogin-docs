@@ -194,14 +194,14 @@
 
 아래 메소드의 이름과 반환값의 의미는 모듈을 업데이트해도 유지됩니다.
 
-| 메소드 | 반환값 |
-| --- | --- |
-| `SocialLogin::isEnabled()` | 소셜 로그인을 화면에 표시해도 되면 `true` |
-| `SocialLogin::isServiceEnabled('kakao')` | 해당 서비스의 버튼을 표시해도 되면 `true`. 지원하지 않는 이름이면 `false` |
-| `SocialLogin::getLoginUrl('kakao')` | 로그인을 시작하는 주소. 사용할 수 없는 서비스면 빈 문자열 |
-| `SocialLogin::getServices()` | 버튼을 표시할 서비스 목록. 없으면 빈 배열 |
-| `SocialLogin::getLastLoginService()` | 이 브라우저에서 마지막으로 로그인한 서비스 이름. 기록이 없거나, 관리자가 **최근 로그인 기록**을 껐거나, 비밀번호로 로그인했으면 빈 문자열 |
-| `SocialLogin::getButtons()` | 기본 버튼의 HTML. 표시할 수 없으면 빈 문자열 |
+| 메소드 | 자료형 | 반환값 |
+| --- | --- | --- |
+| `SocialLogin::isEnabled()` | `bool` | 소셜 로그인을 화면에 표시해도 되면 `true` |
+| `SocialLogin::isServiceEnabled('kakao')` | `bool` | 해당 서비스의 버튼을 표시해도 되면 `true`. 지원하지 않는 이름이면 `false` |
+| `SocialLogin::getLoginUrl('kakao')` | `string` | 로그인을 시작하는 주소. 사용할 수 없는 서비스면 빈 문자열 |
+| `SocialLogin::getServices()` | `object[]` | 버튼을 표시할 서비스 목록. 없으면 빈 배열 |
+| `SocialLogin::getLastLoginService()` | `string` | 이 브라우저에서 마지막으로 로그인한 서비스 이름. 기록이 없거나, 관리자가 **최근 로그인 기록**을 껐거나, 비밀번호로 로그인했으면 빈 문자열 |
+| `SocialLogin::getButtons()` | `string` | 기본 버튼의 HTML. 표시할 수 없으면 빈 문자열 |
 
 `isServiceEnabled()`는 소셜 로그인 전체의 사용 여부도 함께 확인합니다. 방문자가 로그인했는지는 확인하지 않으므로 `$this->user->isMember()`로 따로 확인하세요.
 
